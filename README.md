@@ -60,11 +60,11 @@ The same attack (Mimikatz credential dumping, MITRE T1003) was run against the s
 
 ### Stack 1 ( Wazuh + Shuffle + TheHive )
 
-<img src="./docs/images/architecture-stack1.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/diagrams/architecture_stack1.jpg">
 
 ### Stack 2 ( LimaCharlie + Tines + Slack )
 
-<img src="./docs/images/architecture-stack2.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/diagrams/architecture-stack2.jpg">
 
 ---
 
@@ -128,7 +128,7 @@ The same attack (Mimikatz credential dumping, MITRE T1003) was run against the s
 
 Mimikatz was executed on the Windows 11 endpoint to simulate OS credential dumping. The same command fired against both stacks simultaneously.
 
-<img src="./docs/screenshots/mimikatz-execution.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/mimikatz_execution.png">
 
 > Both pipelines were live and monitoring the same endpoint. From this single execution, two completely different response chains fired independently.
 
@@ -140,7 +140,7 @@ Mimikatz was executed on the Windows 11 endpoint to simulate OS credential dumpi
 
 Custom rule matched Mimikatz via its `originalFileName` field — catching the binary regardless of what it was renamed to. Alert fired at severity level 15 with MITRE T1003 tags attached.
 
-<img src="./docs/screenshots/wazuh-alert.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/wazuh-alert.png">
 
 ---
 
@@ -148,7 +148,7 @@ Custom rule matched Mimikatz via its `originalFileName` field — catching the b
 
 Sysmon Event ID 1 (process creation) captured and indexed in full — including the process tree, `originalFileName`, command-line, and agent IP.
 
-<img src="./docs/screenshots/wazuh-sysmon-logs.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/wazuh-sysmon-logs.png">
 
 ---
 
@@ -156,7 +156,7 @@ Sysmon Event ID 1 (process creation) captured and indexed in full — including 
 
 Wazuh POSTed the alert to a Shuffle webhook. The workflow parsed the JSON payload and extracted the SHA256 hash of the Mimikatz binary from the Sysmon process creation event fields using `Regex capture Field`.
 
-<img src="./docs/screenshots/pipeline/shuffle-sha256-extraction.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/shuffle-sha256-extraction.png">
 
 ---
 
@@ -164,7 +164,7 @@ Wazuh POSTed the alert to a Shuffle webhook. The workflow parsed the JSON payloa
 
 The extracted SHA256 was submitted to VirusTotal via Shuffle's built-in VT app. The lookup returned the detection ratio and vendor verdicts, automatically enriching the alert before case creation.
 
-<img src="./docs/screenshots/pipeline/shuffle-virustotal-enrichment.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/shuffle-virustotal-enrichment.png">
 
 ---
 
@@ -172,7 +172,9 @@ The extracted SHA256 was submitted to VirusTotal via Shuffle's built-in VT app. 
 
 Wazuh POSTed the enriched alert to the Shuffle webhook. The workflow branched simultaneously, activating the email app and TheHive app as parallel output nodes.
 
-<img src="./docs/screenshots/pipeline/shuffle-workflow.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/shuffle-workflow_thehive.png">
+
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/shuffle-workflow_email.png">
 
 ---
 
@@ -181,7 +183,8 @@ Wazuh POSTed the enriched alert to the Shuffle webhook. The workflow branched si
 Incident case created automatically by Shuffle with severity and MITRE tags written, full alert context passed through.
 in the description and ready for analyst triage with no manual input.
 
-<img src="./docs/screenshots/thehive-case.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/thehive-case_1.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/thehive-case_2.png">
 
 ---
 
@@ -189,7 +192,7 @@ in the description and ready for analyst triage with no manual input.
 
 Email delivered to the analyst inbox populated with hostname, alert severity, MITRE tags, VirusTotal verdict, and full Mimikatz process details.
 
-<img src="./docs/screenshots/pipeline/shuffle-email-alert.png"> 
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/shuffle-email-app.png"> 
 
 ---
 
@@ -197,17 +200,21 @@ Email delivered to the analyst inbox populated with hostname, alert severity, MI
 
 #### 1. LimaCharlie's D&R Rule Fires In-Memory.
 
-LimaCharlie's D&R rule evaluated the incoming `NEW_PROCESS` telemetry event and matched on file path and command-line arguments within ~3 seconds of Mimikatz execution.
+LimaCharlie's D&R rule evaluated the incoming `NEW_PROCESS` telemetry event and matched on file path and command-line arguments within 3 seconds of Mimikatz execution.
 
-<img src="./docs/screenshots/lc-detection.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/lc-detection_1.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/lc-detection-2.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/lc-detection-3.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/lc-detection-4.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/lc-detection-5.png">
 
 ---
 
 #### 2. Tines Simultaneously Sends Slack Alert and Email.
 
-Tines received the detection event via webhook and simultaneously posted to #soc-alerts and delivered an email — both containing the endpoint name, detection name, process path, command line, timestamp, and a direct link to the LimaCharlie detection.
+Tines received the detection event via webhook and simultaneously posted to #soc-alerts and delivered an email, both containing the endpoint name, detection name, process path, command line, timestamp, and a direct link to the LimaCharlie detection.
 
-<img src="./docs/screenshots/pipeline/tines-workflow.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/tines-workflow_email.png">
 
 ---
 
@@ -215,7 +222,7 @@ Tines received the detection event via webhook and simultaneously posted to #soc
 
 Formatted alert posted to the SOC channel with full detection details and a direct link to the LimaCharlie detection event for immediate analyst review.
 
-<img src="./docs/screenshots/pipeline/slack-alert.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/slack-alert.png">
 
 ---
 
@@ -223,7 +230,7 @@ Formatted alert posted to the SOC channel with full detection details and a dire
 
 Email delivered simultaneously with the Slack alert, containing the same enriched detection details for analyst awareness across both channels.
 
-<img src="./docs/screenshots/pipeline/tines-email-alert.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/tines-email-alert.png">
 
 ---
 
@@ -231,7 +238,7 @@ Email delivered simultaneously with the Slack alert, containing the same enriche
 
 To prevent false positive containment, Tines generated a human-in-the-loop prompt sent to the SOC analyst — displaying the full detection details and asking whether to isolate the endpoint.
 
-<img src="./docs/screenshots/pipeline/tines-user-prompt.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/tines-user-prompt.png">
 
 ---
 
@@ -239,7 +246,7 @@ To prevent false positive containment, Tines generated a human-in-the-loop promp
 
 On clicking Yes, LimaCharlie executed network isolation on the endpoint. Tines posted a confirmation to #soc-alerts notifying the team the machine was successfully isolated.
 
-<img src="./docs/screenshots/pipeline/slack-isolated-confirmation.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/slack-isolated-confirmation.png">
 
 ---
 
@@ -247,7 +254,7 @@ On clicking Yes, LimaCharlie executed network isolation on the endpoint. Tines p
 
 If No is clicked, no containment action is taken. Tines posted a flag to #soc-alerts notifying the team the machine was not isolated and requires manual investigation.
 
-<img src="./docs/screenshots/pipeline/slack-not-isolated.png">
+<img src="https://github.com/NephilimSec/DUAL-STACK-SOAR-EDR-HOME-LAB/blob/main/docs/screenshots/README_Screenshots/slack-not-isolated.png">
 
 ---
 
